@@ -121,12 +121,17 @@ message DebugFrameReply {
 message BenchmarkModelRequest {
   string model_id = 1;
   string model_path = 2;
-  string backend = 3; // cpu | cuda | tensorrt | openvino | directml | rocm | onnxruntime_*
+  string backend = 3; // execution backend/device requested for the benchmark
   int32 input_width = 4;
   int32 input_height = 5;
   int32 warmup_runs = 6;
   int32 benchmark_runs = 7;
   string backend_options_json = 8; // execution-provider option key/value map
+  string runtime = 9; // model runtime identifier (e.g. onnxruntime, openvino, tensorrt, libtorch)
+  string framework = 10;
+  string device = 11;
+  string precision = 12;
+  string labels_json = 13; // JSON array of model class labels
 }
 
 message BenchmarkModelReply {
