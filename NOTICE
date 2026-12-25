@@ -1,0 +1,15 @@
+FrameDAG Contracts
+Copyright (C) 2026 FrameDAG
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Several protobuf contract definitions are derived from Open WebRTC Toolkit
+(OWT Server):
+  https://github.com/open-webrtc-toolkit/owt-server
+  Copyright (C) Intel Corporation and OWT-Server contributors
+  Licensed under the Apache License, Version 2.0
+
+Derived definitions were renamed/restructured into framedag.* packages for
+FrameDAG (for example conference_agent.proto -> media_hub.proto,
+sip_agent.proto -> sip_gateway.proto). Original Intel copyright and Apache-2.0
+license notices are retained in NOTICE and per-file headers.

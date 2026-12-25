@@ -59,3 +59,11 @@ Default sibling layout:
 2. Update consumers that depend on changed messages/RPCs.
 3. Run builds/tests in `framedag`, `framedag-edge`, and `framedag-platform`.
 4. Commit contracts together with compatible consumer updates.
+
+## Upstream attribution
+
+Several protobuf definitions are derived from the [Open WebRTC Toolkit (OWT Server)](https://github.com/open-webrtc-toolkit/owt-server) contracts (Copyright (C) Intel Corporation and OWT-Server contributors, Apache-2.0). They were renamed/restructured into `framedag.*` packages for FrameDAG; the original Intel copyright and Apache-2.0 license notices are retained. See [`NOTICE`](NOTICE) for details.
+
+## License
+
+Apache-2.0 (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)).
