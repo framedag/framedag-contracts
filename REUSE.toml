@@ -1,0 +1,10 @@
+version = 1
+SPDX-PackageName = "framedag-contracts"
+SPDX-PackageSupplier = "FrameDAG"
+SPDX-PackageDownloadLocation = "https://github.com/framedag/framedag-contracts"
+
+[[annotations]]
+path = ["**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 FrameDAG"
+SPDX-License-Identifier = "Apache-2.0"

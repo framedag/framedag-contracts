@@ -1,0 +1,38 @@
+name: License
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  license-and-sbom:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install REUSE
+        run: python -m pip install reuse
+
+      - name: REUSE lint
+        run: reuse lint
+
+      - name: Verify license notice bundle
+        run: ./scripts/package-notices.sh --check
+
+      - name: Generate SBOM (Syft)
+        uses: anchore/sbom-action@v0
+        with:
+          path: .
+          format: cyclonedx-json
+          output-file: sbom-root.cdx.json
+          artifact-name: framedag-contracts-sbom
+
+      - name: License policy check
+        run: python3 scripts/license_policy.py sbom-root.cdx.json
